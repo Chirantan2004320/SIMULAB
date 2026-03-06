@@ -1,9 +1,11 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./Dashboard.css";
+import { useAuth } from "../context/AuthContext.jsx";
 
 const Dashboard = () => {
   const navigate = useNavigate();
+  const { logout } = useAuth();
 
   const labs = [
     { name: "DSA Lab", path: "/labs/dsa", desc: "Data Structures & Algorithms" },
@@ -12,11 +14,10 @@ const Dashboard = () => {
     { name: "DVLSI Lab", path: "/labs/dvlsi", desc: "Digital VLSI Design" },
   ];
 
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    navigate("/login");
-  };
+ const handleLogout = () => {
+  logout();
+  navigate("/login");
+};
 
   return (
     <div className="dashboard-container">

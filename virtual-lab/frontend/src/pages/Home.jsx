@@ -1,4 +1,5 @@
 import React from "react";
+import Navbar from "../components/Navbar";
 import { Link } from "react-router-dom";
 import "./Home.css";
 
@@ -74,6 +75,7 @@ const features = [
 const Home = () => {
   return (
     <div className="home-container">
+      <Navbar />
       {/* Hero Section */}
       <header className="home-hero">
         <div className="hero-box">
@@ -158,16 +160,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Call to Action */}
-      <section className="cta-section">
-        <div className="cta-content">
-          <h2>Ready to Start Learning?</h2>
-          <p>Join thousands of students already learning with Virtual Labs</p>
-          <Link to="/register" className="btn primary cta-button">
-            Start Free Trial <span className="btn-icon">→</span>
-          </Link>
-        </div>
-      </section>
     </div>
   );
 };

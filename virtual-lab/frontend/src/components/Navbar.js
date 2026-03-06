@@ -1,33 +1,24 @@
-// src/components/Navbar.js
 import React from "react";
 import { Link } from "react-router-dom";
+import "./Navbar.css";
 
 const Navbar = () => {
   return (
-    <nav style={styles.nav}>
-      <h2 style={styles.logo}>Virtual Labs</h2>
-      <div style={styles.links}>
-        <Link to="/" style={styles.link}>Home</Link>
-        <Link to="/labs" style={styles.link}>Labs</Link>
-        <Link to="/login" style={styles.link}>Login</Link>
-        <Link to="/register" style={styles.link}>Register</Link>
+    <nav className="navbar">
+      <div className="nav-left">
+        <Link to="/" className="logo">
+          VirtualLabs
+        </Link>
+      </div>
+
+      <div className="nav-right">
+        <Link to="/">Home</Link>
+        <Link to="/labs">Labs</Link>
+        <Link to="/login">Login</Link>
+        <Link to="/register" className="nav-btn">Register</Link>
       </div>
     </nav>
   );
-};
-
-const styles = {
-  nav: {
-    backgroundColor: "#1e293b",
-    color: "white",
-    padding: "15px 30px",
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  logo: { margin: 0 },
-  links: { display: "flex", gap: "20px" },
-  link: { color: "white", textDecoration: "none", fontWeight: "500" },
 };
 
 export default Navbar;

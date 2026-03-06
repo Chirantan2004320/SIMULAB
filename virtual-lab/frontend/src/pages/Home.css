@@ -103,17 +103,15 @@
 
 .lab-description {
   color: var(--muted);
-  margin-bottom: 1.25rem;
-  line-height: 1.7;
-  font-size: 0.95rem;
-  opacity: 0.9;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 0.6rem;
 }
 
 .lab-features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .lab-feature-tag {
@@ -121,7 +119,8 @@
   border: 1px solid rgba(56,189,248,0.15);
   padding: 0.5rem 0.75rem;
   border-radius: 8px;
-  font-size: 0.85rem;
+  font-size: 0.75rem;
+  padding: 0.4rem 0.6rem;
   color: var(--text);
   transition: all 0.2s ease;
   cursor: pointer;
@@ -349,48 +348,6 @@
   transform: translateX(5px);
 }
 
-/* === CTA Section === */
-.cta-section {
-  width: 100%;
-  padding: 88px 20px;
-  text-align: center;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgba(129,140,248,0.03)
-  );
-}
-
-.cta-content {
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.cta-section h2 {
-  font-size: 1.8rem;
-  margin-bottom: 1rem;
-  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.cta-section p {
-  color: var(--muted);
-  font-size: 1.02rem;
-  margin-bottom: 1.2rem;
-}
-
-.cta-button {
-  padding: 0.95rem 2.2rem;
-  font-size: 1.02rem;
-  border-radius: 10px;
-  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
-  color: #051025;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 8px 30px rgba(56,189,248,0.08);
-}
 
 /* === Animations === */
 @keyframes fadeIn {

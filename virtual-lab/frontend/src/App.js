@@ -1,97 +1,105 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext.jsx";
+import ProtectedRoute from "./components/ProtectedRoutes.jsx";
+import PublicRoute from "./components/PublicRoute.jsx";
+import ExperimentRunner from "./pages/ExperimentRunner.jsx";
 
-// Public Pages
+// 🌐 Public Pages
 import Home from "./pages/Home.jsx";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
+import Login from "./pages/Login.jsx";
+import Register from "./pages/Register.jsx";
+import Labs from "./pages/Labs.jsx";
 
-// Protected Pages
+// 🔒 Protected Pages
 import Dashboard from "./pages/Dashboard.jsx";
 import Profile from "./components/Profile.jsx";
-import ProtectedRoute from "./components/Protectedroute.js";
 
-// Lab Pages
-import Labs from "./pages/Labs";
-import DSALab from "./pages/DSALab.jsx";
-import DTSPLab from "./pages/DTSPLab.jsx";
-import DBMSLab from "./pages/DBMSLab.jsx";
-import DVLSILab from "./pages/DVLSILab.jsx";
-import ExperimentRunner from "./pages/ExperimentRunner";
+// 🧪 Dynamic Lab System
+import LabViewer from "./pages/LabViewer.jsx";
+// ❌ TEMPORARILY COMMENT THIS
+// import ExperimentRunner from "./pages/ExperimentRunner.jsx";
 
 function App() {
   return (
     <Router>
-      <Routes>
-        {/* 🌐 Public Routes */}
-        <Route path="/" element={<Home />} /> {/* Home page loads first */}
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/labs" element={<Labs />} />
+      <AuthProvider>
+        <Routes>
 
-        {/* 🧪 Lab Routes */}
-        <Route path="/dsa" element={<DSALab />} />
-        <Route path="/dtsp" element={<DTSPLab />} />
-        <Route path="/dbms" element={<DBMSLab />} />
-        <Route path="/dvlsi" element={<DVLSILab />} />
+          {/* ================= PUBLIC ROUTES ================= */}
+          <Route path="/" element={<Home />} />
 
-        {/* 🔒 Protected Routes */}
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/profile"
-          element={
-            <ProtectedRoute>
-              <Profile />
-            </ProtectedRoute>
-          }
-        />
+          <Route
+            path="/login"
+            element={
+              <PublicRoute>
+                <Login />
+              </PublicRoute>
+            }
+          />
 
-        {/* 🧩 Lab Pages (Protected) */}
-        <Route
-          path="/labs/dsa"
-          element={
-            <ProtectedRoute>
-              <DSALab />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/labs/dtsp"
-          element={
-            <ProtectedRoute>
-              <DTSPLab />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/labs/dbms"
-          element={
-            <ProtectedRoute>
-              <DBMSLab />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/labs/dvlsi"
-          element={
-            <ProtectedRoute>
-              <DVLSILab />
-            </ProtectedRoute>
-          }
-        />
+          <Route
+            path="/register"
+            element={
+              <PublicRoute>
+                <Register />
+              </PublicRoute>
+            }
+          />
 
-        {/* 🧪 Individual experiment runner (e.g. /dsa/1) */}
-        <Route path="/:lab/:id" element={<ExperimentRunner />} />
+          {/* ================= LABS LIST ================= */}
+          <Route path="/labs" element={<Labs />} />
 
-        {/* 🚫 Fallback Route (optional) */}
-        <Route path="*" element={<h2 style={{ textAlign: "center", marginTop: "50px" }}>404 - Page Not Found</h2>} />
-      </Routes>
+          {/* ================= PROTECTED ROUTES ================= */}
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <Profile />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* ================= LAB VIEWER ================= */}
+          <Route
+            path="/labs/:labId"
+            element={
+              <ProtectedRoute>
+                <LabViewer />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* ✅ DEBUG VERSION — EXPERIMENT RUNNER */}
+          <Route
+  path="/labs/:labId/:expId"
+  element={
+    <ProtectedRoute>
+      <ExperimentRunner />
+    </ProtectedRoute>
+  }
+/>
+
+          {/* ================= 404 ================= */}
+          <Route
+            path="*"
+            element={
+              <h2 style={{ textAlign: "center", marginTop: "50px" }}>
+                404 - Page Not Found
+              </h2>
+            }
+          />
+
+        </Routes>
+      </AuthProvider>
     </Router>
   );
 }

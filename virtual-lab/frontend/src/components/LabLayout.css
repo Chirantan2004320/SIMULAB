@@ -1,0 +1,111 @@
+.lab-container {
+  display: grid;
+  grid-template-columns: 25% 50% 25%;
+  height: 100vh;
+  background: #0f172a;
+  color: white;
+}
+
+/* LEFT PANEL */
+.lab-theory {
+  padding: 20px;
+  border-right: 1px solid #334155;
+  overflow-y: auto;
+}
+
+/* CENTER PANEL */
+.lab-simulator {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* RIGHT PANEL */
+.lab-output {
+  padding: 20px;
+  border-left: 1px solid #334155;
+}
+
+.console {
+  background: black;
+  padding: 15px;
+  margin-top: 10px;
+  height: 80%;
+  border-radius: 6px;
+  font-family: monospace;
+  overflow-y: auto;
+}
+
+/* STACK ITEMS */
+.stack-item {
+  padding: 10px;
+  margin: 6px;
+  background: #1e293b;
+  border-radius: 6px;
+  text-align: center;
+  transition: all 0.4s ease;
+  animation: fadeIn 0.3s ease;
+}
+
+/* PUSH animation */
+.stack-item.pushing {
+  transform: translateY(-25px);
+  background: #16a34a;
+}
+
+/* POP animation */
+.stack-item.popping {
+  transform: translateX(40px);
+  opacity: 0;
+  background: #dc2626;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* STEP PANEL */
+.steps-panel {
+  margin-top: 20px;
+  padding: 15px;
+  background: #020617;
+  border-radius: 8px;
+}
+
+.step-item {
+  padding: 8px;
+  margin: 6px 0;
+  background: #1e293b;
+  border-radius: 5px;
+}
+
+/* ACTIVE STEP */
+.active-step {
+  background: #2563eb;
+  transform: scale(1.03);
+  font-weight: bold;
+}
+
+.code-panel {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 15px;
+  border-radius: 10px;
+  font-family: monospace;
+}
+
+.code-line {
+  padding: 4px 8px;
+  transition: 0.3s;
+}
+
+.code-line.active {
+  background: #22c55e33;
+  border-left: 4px solid #22c55e;
+}
